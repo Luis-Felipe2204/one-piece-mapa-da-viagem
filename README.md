@@ -2,6 +2,8 @@
 
 Guia de fã, em português e sem spoilers, para assistir One Piece sem se perder nos mais de mil episódios.
 
+Site: https://luis-felipe2204.github.io/one-piece-mapa-da-viagem/
+
 ![Mapa com as ilhas de East Blue, a Reverse Mountain e o barco no caminho](imagens/mapa.jpg)
 
 - **Mapa navegável:** 33 ilhas na ordem da história e 8 ilhotas só de filler. O barco anda conforme os episódios vistos.
@@ -19,7 +21,7 @@ Guia de fã, em português e sem spoilers, para assistir One Piece sem se perder
 
 ## Como usar
 
-Abra `guia/index.html` no navegador. Não precisa instalar nada, e o progresso fica salvo no próprio navegador.
+Abra o [site](https://luis-felipe2204.github.io/one-piece-mapa-da-viagem/), ou baixe o repositório e abra `index.html`. Não precisa instalar nada, e o progresso fica salvo no próprio navegador.
 
 ## Como mudar
 

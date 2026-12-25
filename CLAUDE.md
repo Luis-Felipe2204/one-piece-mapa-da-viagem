@@ -26,6 +26,7 @@ Leia também o `CONTEXTO.md` (o que já foi decidido). Ele tem anotações pesso
 1. Episódio, nota ou ilha: editar `dados/arcos.py`, rodar `py montar.py` e os testes. Ilha nova precisa de um desenho em `guia/arte/ilhas-3.js` e de um clima em `cenas.js`.
 2. Ver no navegador: com esta pasta aberta como projeto, prévia `mapa-one-piece` do `.claude/launch.json`. De outra pasta, `py -m http.server 8765 --directory guia`. Os dois abrem em http://localhost:8765.
 3. Publicar: mandar os arquivos de `guia/` para o painel do Claude (endereço no `CONTEXTO.md`). Ele não atualiza sozinho. O progresso e os prints ficam no banco do painel e não se perdem ao publicar.
+4. GitHub: o repositório é público. Depois do `git push` na `main`, o site (https://luis-felipe2204.github.io/one-piece-mapa-da-viagem/) atualiza sozinho em um ou dois minutos. O `index.html` da raiz só leva para `guia/`. Não enviar nada pessoal: isso fica no `CONTEXTO.md`, que o Git ignora.
 
 ## Progresso salvo
 - `viagem/progresso`: `v` episódios vistos em faixas, `p` pulados de propósito, `ate` último marcado, `rota`, `ilhas` (rota só de uma ilha), `log`, `min`, `ritmo`, `destino`, `nevoa`, `diario`. Episódios da versão Log usam os números 2001 a 2021.
