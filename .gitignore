@@ -1,0 +1,9 @@
+# anotações pessoais: ficam só no computador
+CONTEXTO.md
+
+# sobras
+__pycache__/
+*.pyc
+.claude/settings.local.json
+Thumbs.db
+desktop.ini

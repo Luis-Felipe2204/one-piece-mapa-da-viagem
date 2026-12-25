@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Viagem de One Piece</title>
+<meta name="claude:search" content="Guia em português para assistir One Piece. Mapa navegável com as ilhas na ordem da história e um barco que anda conforme os episódios vistos. Mostra o que não dá para pular, o que é filler e o que pode ser pulado em cada arco, com horas vistas, horas que faltam, rota até uma ilha escolhida e o que cabe na sessão de hoje.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&amp;family=Nunito:wght@400;700;800;900&amp;display=swap">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<header class="topo">
+  <a class="marca" href="#mapa">
+    <svg viewBox="0 0 64 44" width="58" height="40" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round"><path d="M16 27C15 8 24 3 32 3s17 5 16 24Z" fill="#ffe08a" stroke="#1b2347" stroke-width="2.4"/><path d="M15.6 21c8 4.4 25 4.4 32.8 0l.4 8H15.2Z" fill="#e4573d" stroke="#1b2347" stroke-width="2.4"/><path d="M3 31c4-6 9-4.5 12.4-3.6 9 3 24 3 33.2 0C52 26.5 57 25 61 31c-6 13-52 13-58 0Z" fill="#ffd75a" stroke="#1b2347" stroke-width="2.4"/><path d="M23 9l2 6M32 7v7M41 9l-2 6M14 36l4-3M27 39l1-4M50 36l-4-3M37 39l-1-4" fill="none" stroke="#c98f1e" stroke-width="1.6"/></svg>
+    <h1>One Piece: mapa da viagem</h1>
+  </a>
+  <nav aria-label="Seções da página">
+    <a href="#rota">Rota</a><a href="#hoje">Hoje</a><a href="#pular">Posso pular?</a><a href="#roteiro">Roteiro</a>
+  </nav>
+  <div class="lado"><claude-people></claude-people><claude-comment></claude-comment><claude-share></claude-share></div>
+</header>
+
+<main>
+  <section id="mapa" class="mapa" aria-label="Mapa da viagem">
+    <div class="quadro">
+      <div id="rolo" class="rolo" tabindex="0" role="group" aria-label="Ilhas na ordem da história. As setas do teclado andam de ilha em ilha."></div>
+      <button type="button" class="seta esq" id="mapa-antes" aria-label="Andar para trás no mapa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" class="seta dir" id="mapa-depois" aria-label="Andar para a frente no mapa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button type="button" class="achar" id="mapa-achar">Achar o barco</button>
+    </div>
+    <div class="sagas" id="sagas" role="group" aria-label="Ir para uma saga no mapa"></div>
+  </section>
+
+  <section id="bordo" class="bordo" aria-label="Onde vocês estão">
+    <p id="abrindo" class="abrindo" role="status">Abrindo o diário de bordo…</p>
+
+    <form id="inicio" class="inicio" novalidate hidden>
+      <div>
+        <h2>Em que episódio vocês estão?</h2>
+        <p>O barco vai para o lugar certo do mapa e as horas saem na conta.</p>
+      </div>
+      <div class="campos">
+        <label class="campo">Último episódio que vocês viram
+          <input id="inicio-ep" type="number" inputmode="numeric" min="1" max="1180" placeholder="60" autocomplete="off">
+        </label>
+        <fieldset class="escolha">
+          <legend>Até aí, vocês viram</legend>
+          <label><input type="radio" name="inicio-modo" value="tudo" checked> <span>todos, com filler</span></label>
+          <label><input type="radio" name="inicio-modo" value="rota"> <span>só os da história</span></label>
+        </fieldset>
+        <div class="botoes">
+          <button class="forte">Colocar o barco no mapa</button>
+          <button type="button" id="inicio-zero">Ainda não começamos</button>
+        </div>
+        <p class="erro" id="inicio-erro" role="alert"></p>
+      </div>
+    </form>
+
+    <div id="agora" class="agora" hidden>
+      <div class="aqui">
+        <p class="fio" id="aqui-fio">Vocês estão em</p>
+        <h2 id="aqui-nome"></h2>
+        <div class="proximo">
+          <p id="prox-titulo" class="prox-titulo"></p>
+          <p id="prox-nota" class="prox-nota"></p>
+        </div>
+        <div class="botoes">
+          <button type="button" class="forte" id="vi"></button>
+          <button type="button" id="ate-abrir" aria-expanded="false" aria-controls="ate">Vimos até o…</button>
+          <button type="button" id="pula-este">Pular este</button>
+        </div>
+        <div class="seguir" id="seguir" role="group" aria-label="Próximos episódios"></div>
+        <form id="ate" class="ate" novalidate hidden>
+          <label class="campo">Vimos até o episódio <input id="ate-ep" type="number" inputmode="numeric" min="1" max="1180" autocomplete="off"></label>
+          <fieldset class="escolha">
+            <legend>Desde a última marcação, vimos</legend>
+            <label><input type="radio" name="ate-modo" value="rota" checked> <span>os da nossa rota</span></label>
+            <label><input type="radio" name="ate-modo" value="tudo"> <span>todos, com filler</span></label>
+          </fieldset>
+          <div class="botoes"><button class="forte">Marcar</button><button type="button" id="ate-fechar">Cancelar</button></div>
+          <p class="erro" id="ate-erro" role="alert"></p>
+        </form>
+        <div id="pendencia" class="pendencia" hidden>
+          <p id="pendencia-txt"></p>
+          <div class="botoes"><button type="button" id="pend-vimos">Já vimos</button><button type="button" id="pend-deixa">Deixar para lá</button></div>
+        </div>
+      </div>
+      <div class="contas">
+        <div class="conta"><p class="rot">Já viram</p><p class="num" id="c-vistos"></p><p class="tam" id="c-vistos-h"></p></div>
+        <div class="conta"><p class="rot">Faltam</p><p class="num" id="c-faltam"></p><p class="tam" id="c-faltam-h"></p></div>
+        <div class="barra" id="barra" role="img"><span id="barra-c"></span></div>
+        <p class="marcha" id="marcha"></p>
+        <button type="button" class="proxilha" id="proxilha"></button>
+      </div>
+    </div>
+    <p id="situacao" class="situacao" role="status"></p>
+  </section>
+
+  <div class="par">
+    <section id="rota" class="folha">
+      <h2>Traçar rota até uma ilha</h2>
+      <label class="campo">Quero chegar em
+        <select id="rota-para"></select>
+      </label>
+      <div id="rota-plano" class="plano"></div>
+    </section>
+
+    <section id="hoje" class="folha">
+      <h2>O que ver hoje</h2>
+      <fieldset class="escolha tempos" id="tempos">
+        <legend>Quanto tempo vocês têm?</legend>
+        <label><input type="radio" name="tempo" value="60"> <span>1 h</span></label>
+        <label><input type="radio" name="tempo" value="120" checked> <span>2 h</span></label>
+        <label><input type="radio" name="tempo" value="180"> <span>3 h</span></label>
+        <label><input type="radio" name="tempo" value="300"> <span>5 h</span></label>
+        <label><input type="radio" name="tempo" value="0"> <span>Até acabar a ilha</span></label>
+      </fieldset>
+      <div id="sessao" class="plano"></div>
+      <div class="botoes"><button type="button" class="forte" id="sessao-vi">Vimos tudo isso</button></div>
+    </section>
+  </div>
+
+  <section id="pular" class="folha pular">
+    <div>
+      <h2>Posso pular este episódio?</h2>
+      <div class="passo">
+        <button type="button" id="pular-menos" aria-label="Episódio anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <label><span class="oculto">Número do episódio</span><input id="pular-ep" type="number" inputmode="numeric" min="1" max="1180" value="1" autocomplete="off"></label>
+        <button type="button" id="pular-mais" aria-label="Próximo episódio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <div id="pular-resposta" class="resposta" aria-live="polite"></div>
+  </section>
+
+  <section id="roteiro" class="roteiro">
+    <div class="banda palha"><div class="dentro">
+    <h2>Roteiro, ilha por ilha</h2>
+    <div class="legenda" id="legenda"></div>
+    <fieldset class="rotas" id="rotas"><legend>Como vocês querem assistir?</legend></fieldset>
+    <div class="ajustes">
+      <label class="campo">Horas por dia, em média
+        <select id="ritmo"><option value="0.5">meia hora</option><option value="1">1 hora</option><option value="1.5">1 h e meia</option><option value="2">2 horas</option><option value="3">3 horas</option><option value="4">4 horas</option><option value="5">5 horas</option><option value="6">6 horas</option><option value="8">8 horas</option></select>
+      </label>
+      <label class="campo">Minutos por episódio
+        <select id="minutos"><option value="24">24, episódio inteiro</option><option value="22">22, pulando a abertura</option><option value="20">20, sem abertura e encerramento</option><option value="18">18, pulando recapitulação também</option></select>
+      </label>
+      <p class="chegada" id="chegada"></p>
+      <label class="chave"><input type="checkbox" id="nevoa"> <span>Esconder as ilhas que ainda não vimos</span></label>
+    </div>
+    </div></div>
+    <div id="lista"></div>
+  </section>
+
+  <div class="par">
+    <section id="diario" class="folha">
+      <h2>Diário de bordo</h2>
+      <div id="diario-lista"></div>
+      <div class="nosso"><img id="nosso-img" alt="" width="130" height="110"><p>Este é o barco de vocês agora. Ele muda conforme a história avança.</p></div>
+    </section>
+    <section id="metodo" class="folha metodo">
+      <h2>De onde vem cada classificação</h2>
+      <p>O que é filler segue a lista do <a href="https://www.animefillerlist.com/shows/one-piece" target="_blank" rel="noopener">Anime Filler List</a>, conferida com a <a href="https://en.wikipedia.org/wiki/One_Piece_season_22" target="_blank" rel="noopener">lista de episódios da Wikipédia</a> do 1156 em diante.</p>
+      <p>“Não pode pular”, “da história” e “pode pular” são avaliação deste guia, arco por arco. Não existe lista oficial disso. A pergunta usada foi: sem este episódio, dá para entender e sentir o que vem depois?</p>
+      <p>As horas contam 24 minutos por episódio, mas dá para mudar no roteiro. O anime parou no episódio 1180, em 27 de setembro de 2026, e <a href="https://hypebeast.com/2026/9/toei-animation-one-piece-anime-hiatus-return-2027-confirmed" target="_blank" rel="noopener">volta em 2027</a>.</p>
+      <p>As ilhas e os barcos são desenhos feitos para este guia, a partir da descrição de cada lugar. Para ter a cena do anime, abram a ilha e guardem ali o print de vocês.</p>
+    </section>
+  </div>
+</main>
+
+<a class="volta" id="volta" href="#mapa" aria-label="Voltar ao mapa" hidden><img alt="" id="volta-img"></a>
+
+<dialog id="ficha" class="ficha" aria-labelledby="ficha-nome"><div id="ficha-dentro"></div></dialog>
+<div id="recado" class="recado" role="status" hidden></div>
+
+<script src="dados.js"></script>
+<script src="viagem.js"></script>
+<script src="guarda.js"></script>
+<script src="arte/base.js"></script>
+<script src="arte/ilhas-1.js"></script>
+<script src="arte/ilhas-2.js"></script>
+<script src="arte/ilhas-3.js"></script>
+<script src="arte/barcos.js"></script>
+<script src="arte/cenas.js"></script>
+<script src="mapa.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
